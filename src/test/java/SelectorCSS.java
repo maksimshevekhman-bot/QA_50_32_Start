@@ -9,7 +9,27 @@ import java.time.Duration;
 public class SelectorCSS {
     WebDriver driver = new ChromeDriver();
 
+    @Test
+    public void ilCarroTest(){
+        driver.manage().window().maximize();
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
+        driver.navigate().to("https://ilcarro.web.app/");
+        pause(2);
+
+        WebElement btnLogin = driver.findElement(By.cssSelector("a[href='/login?url=%2Fsearch']"));
+        btnLogin.click();
+        pause(2);
+
+        WebElement btnSignUp = driver.findElement(By.cssSelector("a[href='/registration?url=%2Fsearch']"));
+        btnSignUp.click();
+        pause(2);
+
+        WebElement inputCity = driver.findElement(By.cssSelector("input.ng-pristine.ng-invalid.pac-target-input.ng-touched"));
+        inputCity.sendKeys("Haifa");
+
+    }
 
     @Test
     public void phoneBookTest(){
